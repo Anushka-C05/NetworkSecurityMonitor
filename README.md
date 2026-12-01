@@ -192,4 +192,110 @@ This project uses the **Isolation Forest algorithm** from Scikit-learn for anoma
 
 Isolation Forest identifies unusual observations by isolating data points that differ from normal patterns.
 
-The model
+The model analyzes network traffic characteristics such as:
+
+- Source IP address
+- Destination IP address
+- Destination port
+- Number of bytes transferred
+- Number of packets
+
+The trained model is saved as:
+
+```text
+models/anomaly_model.pkl
+```
+
+The project also uses rule-based detection to identify suspicious network activity based on predefined conditions.
+
+## 🗄️ Database
+
+MySQL is used to persist detected security events.
+
+The `security_events` table stores:
+
+- Event ID
+- Timestamp
+- Source IP
+- Destination IP
+- Destination port
+- Bytes transferred
+- Number of packets
+- Alert type
+
+Duplicate alert records are prevented using a unique database constraint and `INSERT IGNORE`.
+
+## 🧪 Testing
+
+Run the processor tests locally using:
+
+```bash
+pytest test_processor.py
+```
+
+You can also verify the backend using:
+
+```text
+http://localhost:8000/docs
+```
+
+## 🐳 Docker Commands
+
+Start services:
+
+```bash
+docker compose up -d
+```
+
+Rebuild services:
+
+```bash
+docker compose up -d --build
+```
+
+Check containers:
+
+```bash
+docker compose ps
+```
+
+View logs:
+
+```bash
+docker compose logs
+```
+
+Stop services:
+
+```bash
+docker compose down
+```
+
+**Note:** Avoid `docker compose down -v` unless you intentionally want to delete the persistent MySQL data volume.
+
+## 🔮 Future Improvements
+
+- Integrate live network packet capture.
+- Add real-time traffic monitoring.
+- Implement email notifications for critical alerts.
+- Introduce user authentication and role-based access.
+- Improve anomaly detection using larger and more diverse datasets.
+- Add advanced threat classification and reporting.
+- Deploy the application to a cloud platform.
+
+## ⚠️ Project Limitations
+
+This is an academic prototype that currently analyzes sample network traffic logs. It does not perform live packet capture or provide production-grade intrusion detection.
+
+Machine Learning predictions and rule-based alerts should be treated as indicators for further investigation, not confirmation of an actual cyberattack.
+
+## 👩‍💻 Author
+
+**Anushka Chaudhari**
+
+- GitHub: https://github.com/Anushka-C05
+- Project Repository: https://github.com/Anushka-C05/NetworkSecurityMonitor
+
+---
+
+⭐ If you find this project useful, consider giving the repository a star!
